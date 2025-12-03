@@ -1,0 +1,48 @@
+
+<html>
+<head>
+    <title>number changer</title>
+    <style>
+        body{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #change{
+            font-size: 320px;
+            user-select: none;
+        }
+        #change:hover{
+            cursor: pointer;
+        }
+    </style> 
+</head>
+
+<body>
+    <div>try this number changer</div>
+    <div id="change" onclick="stopstart()">0</div>
+
+    <script>
+        let running = false;
+        let interval = null;
+        let current = 0;
+
+        function updateNumber() {
+            current++;
+            document.getElementById("change").textContent = current;
+        }
+
+        function stopstart() {
+            if (!running) {
+                // start
+                interval = setInterval(updateNumber, 100);
+                running = true;
+            } else {
+                // stop
+                clearInterval(interval);
+                running = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
